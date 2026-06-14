@@ -1,0 +1,24 @@
+{
+  "$schema": "https://powerbi.microsoft.com/schemas/pbip/v1",
+  "name": "SIOP_Report",
+  "dataset": {
+    "name": "SIOP_Dataset",
+    "tables": [
+      { "name": "FactForecast", "source": { "type": "sqlite", "path": "data/warehouse/siop_warehouse.db", "table": "FactForecast" } },
+      { "name": "FactActuals", "source": { "type": "sqlite", "path": "data/warehouse/siop_warehouse.db", "table": "FactActuals" } },
+      { "name": "DimCountry", "source": { "type": "sqlite", "path": "data/warehouse/siop_warehouse.db", "table": "DimCountry" } },
+      { "name": "DimPeriod", "source": { "type": "sqlite", "path": "data/warehouse/siop_warehouse.db", "table": "DimPeriod" } },
+      { "name": "DimItem", "source": { "type": "sqlite", "path": "data/warehouse/siop_warehouse.db", "table": "DimItem" } },
+      { "name": "DimAsOfPeriod", "source": { "type": "sqlite", "path": "data/warehouse/siop_warehouse.db", "table": "DimAsOfPeriod" } }
+    ],
+    "relationships": [
+      { "from": "FactForecast[Country]", "to": "DimCountry[Country]" },
+      { "from": "FactForecast[Period]", "to": "DimPeriod[Period]" },
+      { "from": "FactForecast[Item]", "to": "DimItem[Item]" },
+      { "from": "FactForecast[AsOfPeriod]", "to": "DimAsOfPeriod[AsOfPeriod]" },
+      { "from": "FactActuals[Period]", "to": "DimPeriod[Period]" },
+      { "from": "FactActuals[Country]", "to": "DimCountry[Country]" },
+      { "from": "FactActuals[Item]", "to": "DimItem[Item]" }
+    ]
+  }
+}

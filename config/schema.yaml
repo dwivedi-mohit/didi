@@ -1,0 +1,41 @@
+tables:
+  forecast:
+    required_columns:
+      - Item
+      - Country
+      - AsOfPeriod
+      - Period
+      - PeriodOffset
+    column_types:
+      PeriodOffset: int
+      Non Revenue Forecast: float
+      CAPEX Foreacast: float
+      Revenue Forecast: float
+    unique_constraint:
+      - Item
+      - Country
+      - AsOfPeriod
+      - Period
+    not_null:
+      - Item
+      - Country
+      - AsOfPeriod
+      - Period
+
+  actual:
+    required_columns:
+      - Item
+      - Country
+      - Period
+    column_types:
+      Actuals___Revenue_Qty: int
+      Actuals___NonRevenue_Qty: int
+      Actuals___Capex_Qty: int
+    unique_constraint:
+      - Item
+      - Country
+      - Period
+    not_null:
+      - Item
+      - Country
+      - Period

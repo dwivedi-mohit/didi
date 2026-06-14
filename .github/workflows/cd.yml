@@ -1,0 +1,29 @@
+name: CD
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & deploy to staging
+        run: |
+          docker build -t siop-pipeline:staging .
+          echo "Deploying to staging environment..."
+          # Add staging deployment logic here
+
+  deploy-prod:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to production
+        run: |
+          docker build -t siop-pipeline:prod .
+          echo "Deploying to production environment..."
+          # Add production deployment logic here

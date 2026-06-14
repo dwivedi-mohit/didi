@@ -1,0 +1,12 @@
+environment: production
+database:
+  path: /app/data/warehouse/siop_warehouse.db
+  echo: false
+  pool_size: 10
+quality:
+  fail_fast: false
+monitoring:
+  log_level: WARNING
+load:
+  export_csv: true
+  export_parquet: true

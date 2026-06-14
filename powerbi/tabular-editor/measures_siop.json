@@ -1,0 +1,34 @@
+{
+  "measures": [
+    {
+      "name": "Resultant Revenue Forecast",
+      "expression": "CALCULATE(SUM(FactForecast[Resultant_Revenue_Forecast]), FactForecast[LagType] = \"Resultant\")",
+      "formatString": "#,##0"
+    },
+    {
+      "name": "Lag0 Revenue Forecast",
+      "expression": "CALCULATE(SUM(FactForecast[Lag0_Revenue_Forecast]), FactForecast[LagType] = \"Lag0\")",
+      "formatString": "#,##0"
+    },
+    {
+      "name": "Lag1 Revenue Forecast",
+      "expression": "CALCULATE(SUM(FactForecast[Lag1_Revenue_Forecast]), FactForecast[LagType] = \"Lag1\")",
+      "formatString": "#,##0"
+    },
+    {
+      "name": "Dynamic Revenue Forecast",
+      "expression": "VAR SelectedLag = SELECTEDVALUE('Lag Selection'[Lag]) RETURN SWITCH(SelectedLag, \"Resultant\", [Resultant Revenue Forecast], \"Lag 0\", [Lag0 Revenue Forecast], \"Lag 1\", [Lag1 Revenue Forecast], [Resultant Revenue Forecast])",
+      "formatString": "#,##0"
+    },
+    {
+      "name": "Forecast Accuracy %",
+      "expression": "VAR SelectedLag = SELECTEDVALUE('Lag Selection'[Lag]) VAR LagsQty = SWITCH(SelectedLag, \"Resultant\", SUM(FactForecast[Resultant_Revenue_Forecast]), \"Lag 0\", SUM(FactForecast[Lag0_Revenue_Forecast]), \"Lag 1\", SUM(FactForecast[Lag1_Revenue_Forecast]), SUM(FactForecast[Resultant_Revenue_Forecast])) VAR ActualsQty = SUM(FactActuals[Actuals___Revenue_Qty]) RETURN IF(ActualsQty > 0, 1 - ABS(LagsQty - ActualsQty) / ActualsQty, BLANK())",
+      "formatString": "0.0%"
+    },
+    {
+      "name": "Forecast Bias %",
+      "expression": "VAR SelectedLag = SELECTEDVALUE('Lag Selection'[Lag]) VAR LagsQty = SWITCH(SelectedLag, \"Resultant\", SUM(FactForecast[Resultant_Revenue_Forecast]), \"Lag 0\", SUM(FactForecast[Lag0_Revenue_Forecast]), \"Lag 1\", SUM(FactForecast[Lag1_Revenue_Forecast]), SUM(FactForecast[Resultant_Revenue_Forecast])) VAR ActualsQty = SUM(FactActuals[Actuals___Revenue_Qty]) RETURN IF(ActualsQty > 0, DIVIDE(LagsQty - ActualsQty, ActualsQty, 0), BLANK())",
+      "formatString": "0.0%"
+    }
+  ]
+}

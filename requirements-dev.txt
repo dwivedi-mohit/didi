@@ -1,0 +1,12 @@
+-r requirements.txt
+pytest>=7.0
+pytest-cov>=4.0
+pytest-xdist>=3.0
+black>=23.0
+isort>=5.0
+flake8>=6.0
+mypy>=1.0
+pre-commit>=3.0
+prefect>=2.0
+great-expectations>=0.18
+dvc>=3.0

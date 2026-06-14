@@ -1,0 +1,46 @@
+stages:
+  extract:
+    cmd: python -m pipeline.run --extract-only
+    deps:
+      - config/default.yaml
+      - src/extract/xlsb_reader.py
+    outs:
+      - data/staging/forecast_raw.parquet
+      - data/staging/actual_raw.parquet
+  transform_siop:
+    cmd: python -m pipeline.run --transform-only
+    deps:
+      - data/staging/forecast_raw.parquet
+      - data/staging/actual_raw.parquet
+      - src/transform/siop/lag_pivot.py
+      - src/transform/siop/merge_actuals.py
+      - src/transform/siop/kpi_calc.py
+    outs:
+      - data/staging/transformed_siop.parquet
+  load:
+    cmd: python -m pipeline.run --load-only
+    deps:
+      - data/staging/transformed_siop.parquet
+      - data/staging/forecast_raw.parquet
+      - data/staging/actual_raw.parquet
+    outs:
+      - data/warehouse/siop_warehouse.db
+  quality:
+    cmd: python -m pipeline.run --quality-only
+    deps:
+      - data/staging/forecast_raw.parquet
+      - data/staging/actual_raw.parquet
+      - data/staging/transformed_siop.parquet
+    metrics:
+      - data/warehouse/reports/quality_report_latest.html:
+          cache: false
+  eo_transform:
+    cmd: python -m pipeline.run --eo
+    deps:
+      - config/default.yaml
+      - src/transform/eo/consolidator.py
+      - src/transform/eo/classifier.py
+      - src/transform/eo/aggregator.py
+    outs:
+      - data/warehouse/siop_warehouse.db:
+          cache: false

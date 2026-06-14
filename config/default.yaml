@@ -1,0 +1,47 @@
+environment: dev
+
+database:
+  path: data/warehouse/siop_warehouse.db
+  echo: false
+  pool_size: 5
+
+extract:
+  xlsb_path: ${XLSB_PATH:-data/raw/siop_source.xlsb}
+  sheet_forecast: Forecast
+  sheet_actual: Actual
+  chunk_size: 50000
+
+transform:
+  eo:
+    enabled: true
+    consolidate: true
+    split_type: true
+    metrics:
+      - Excess_Qty
+      - EandO_USD
+  siop:
+    enabled: true
+    lags:
+      - Resultant
+      - Lag0
+      - Lag1
+    kpis:
+      - Forecast_Accuracy
+      - Forecast_Bias
+
+quality:
+  fail_fast: false
+  max_null_rate: 0.05
+  max_duplicate_rate: 0.0
+  row_count_warn_threshold: 0.9
+
+monitoring:
+  log_level: INFO
+  log_rotation: "10 MB"
+  log_retention: 3
+  slack_webhook: ${SLACK_WEBHOOK}
+
+load:
+  export_csv: true
+  export_parquet: false
+  if_exists: replace

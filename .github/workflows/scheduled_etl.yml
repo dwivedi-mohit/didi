@@ -1,0 +1,24 @@
+name: Scheduled ETL
+
+on:
+  schedule:
+    - cron: "0 6 * * 1-5"  # Weekdays at 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  etl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ETL pipeline
+        run: |
+          docker build -t siop-pipeline .
+          docker run --rm -v ${{ github.workspace }}/data:/app/data siop-pipeline --all
+      - name: Run quality checks
+        run: |
+          docker run --rm -v ${{ github.workspace }}/data:/app/data siop-pipeline --quality-only
+      - name: Upload quality report
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-report
+          path: data/warehouse/quality_report.html

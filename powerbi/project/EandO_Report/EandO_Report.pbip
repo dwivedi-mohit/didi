@@ -1,0 +1,18 @@
+{
+  "$schema": "https://powerbi.microsoft.com/schemas/pbip/v1",
+  "name": "EandO_Report",
+  "dataset": {
+    "name": "EandO_Dataset",
+    "tables": [
+      { "name": "FactEandO", "source": { "type": "sqlite", "path": "data/warehouse/siop_warehouse.db", "table": "FactEandO" } },
+      { "name": "DimCountry", "source": { "type": "sqlite", "path": "data/warehouse/siop_warehouse.db", "table": "DimCountry" } },
+      { "name": "DimPeriod", "source": { "type": "sqlite", "path": "data/warehouse/siop_warehouse.db", "table": "DimPeriod" } },
+      { "name": "DimType", "source": { "type": "sqlite", "path": "data/warehouse/siop_warehouse.db", "table": "DimType" } }
+    ],
+    "relationships": [
+      { "from": "FactEandO[Country]", "to": "DimCountry[Country]" },
+      { "from": "FactEandO[Period]", "to": "DimPeriod[Period]" },
+      { "from": "FactEandO[Type]", "to": "DimType[Type]" }
+    ]
+  }
+}

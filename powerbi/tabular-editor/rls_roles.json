@@ -1,0 +1,46 @@
+{
+  "roles": [
+    {
+      "name": "RegionAnalyst",
+      "tablePermissions": [
+        {
+          "name": "DimCountry",
+          "filterExpression": "DimCountry[Region] = USERNAME()"
+        },
+        {
+          "name": "FactEandO",
+          "filterExpression": "FALSE"
+        },
+        {
+          "name": "FactForecast",
+          "filterExpression": "FALSE"
+        },
+        {
+          "name": "FactActuals",
+          "filterExpression": "FALSE"
+        }
+      ]
+    },
+    {
+      "name": "GlobalViewer",
+      "tablePermissions": [
+        {
+          "name": "DimCountry",
+          "filterExpression": "TRUE"
+        },
+        {
+          "name": "FactEandO",
+          "filterExpression": "TRUE"
+        },
+        {
+          "name": "FactForecast",
+          "filterExpression": "TRUE"
+        },
+        {
+          "name": "FactActuals",
+          "filterExpression": "TRUE"
+        }
+      ]
+    }
+  ]
+}

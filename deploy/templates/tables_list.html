@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Tables — SIOP Reports{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>All Tables</h1>
+  <p>{{ tables|length }} tables in the SIOP warehouse</p>
+</div>
+
+<div class="table-list">
+  {% for t in tables %}
+  <a href="/table/{{ t.name }}" class="table-card">
+    <div>
+      <div class="table-card-name">{{ t.name }}</div>
+      <div class="table-card-count">{{ "{:,}".format(t.row_count) }} rows</div>
+    </div>
+    <span style="color:#64748b;font-size:0.75rem">View &rarr;</span>
+  </a>
+  {% endfor %}
+</div>
+
+{% endblock %}

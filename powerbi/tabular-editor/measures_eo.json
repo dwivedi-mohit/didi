@@ -1,0 +1,34 @@
+{
+  "measures": [
+    {
+      "name": "Total Excess Qty",
+      "expression": "SUM(FactEandO[Excess_Qty])",
+      "formatString": "#,##0"
+    },
+    {
+      "name": "Total E&O USD",
+      "expression": "SUM(FactEandO[EandO_USD])",
+      "formatString": "$#,##0.00"
+    },
+    {
+      "name": "Previous Month E&O",
+      "expression": "CALCULATE([Total E&O USD], PREVIOUSMONTH(DimPeriod[Date]))",
+      "formatString": "$#,##0.00"
+    },
+    {
+      "name": "E&O Growth",
+      "expression": "[Total E&O USD] - [Previous Month E&O]",
+      "formatString": "$#,##0.00"
+    },
+    {
+      "name": "E&O Growth %",
+      "expression": "DIVIDE([E&O Growth], [Previous Month E&O], 0)",
+      "formatString": "0.0%"
+    },
+    {
+      "name": "E&O % of Inventory",
+      "expression": "DIVIDE(SUM(FactEandO[Excess_Qty]), SUM(FactEandO[Total_Inventory]), 0)",
+      "formatString": "0.0%"
+    }
+  ]
+}

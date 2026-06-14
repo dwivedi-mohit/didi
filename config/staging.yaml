@@ -1,0 +1,8 @@
+environment: staging
+database:
+  path: /app/data/warehouse/siop_warehouse.db
+  echo: false
+quality:
+  fail_fast: false
+monitoring:
+  log_level: INFO

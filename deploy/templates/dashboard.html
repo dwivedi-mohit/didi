@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SIOP & E&O Reporting{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <p>SIOP &amp; E&amp;O Reporting Pipeline — Local Deployment</p>
+</div>
+
+<div class="card-grid">
+  <div class="card">
+    <div class="card-label">Database</div>
+    <div class="card-value" style="color:#6ee7b7">Online</div>
+    <div class="card-sub">{{ "%.1f"|format(size_kb) }} KB on disk</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Tables Loaded</div>
+    <div class="card-value">{{ tables|length }}</div>
+    <div class="card-sub">{{ tables|map(attribute='name')|join(', ') }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Total Rows</div>
+    <div class="card-value">{{ "{:,}".format(total_rows) }}</div>
+    <div class="card-sub">across all tables</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Server</div>
+    <div class="card-value" style="color:#60a5fa">localhost:8000</div>
+    <div class="card-sub">FastAPI + SQLite</div>
+  </div>
+</div>
+
+<h2 style="font-size:1.125rem;margin-bottom:0.75rem;font-weight:600">Tables</h2>
+<div class="table-list">
+  {% for t in tables %}
+  <a href="/table/{{ t.name }}" class="table-card">
+    <div>
+      <div class="table-card-name">{{ t.name }}</div>
+      <div class="table-card-count">{{ "{:,}".format(t.row_count) }} rows</div>
+    </div>
+    <span style="color:#64748b;font-size:0.75rem">View &rarr;</span>
+  </a>
+  {% endfor %}
+</div>
+
+{% endblock %}

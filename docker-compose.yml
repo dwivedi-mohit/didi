@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  pipeline:
+    build: .
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT:-dev}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    command: ["--all"]
+    restart: "no"
+
+  quality:
+    build: .
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+    command: ["--quality-only"]
+
+  notebook:
+    image: python:3.11-slim
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: >
+      sh -c "pip install jupyter pandas numpy pyxlsb &&
+             jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root"

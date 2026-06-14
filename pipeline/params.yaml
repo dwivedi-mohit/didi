@@ -1,0 +1,11 @@
+extract:
+  xlsb_path: C:/Users/Mohit/Downloads/Case Study 2  SIOP Reporting.xlsb
+  chunk_size: 50000
+transform:
+  siop:
+    lags:
+      - Resultant
+      - Lag0
+      - Lag1
+quality:
+  max_null_rate: 0.01

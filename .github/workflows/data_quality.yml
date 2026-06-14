@@ -1,0 +1,21 @@
+name: Data Quality Weekly
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"  # Every Monday at 08:00 UTC
+  workflow_dispatch:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run quality suite
+        run: |
+          docker build -t siop-pipeline .
+          docker run --rm -v ${{ github.workspace }}/data:/app/data siop-pipeline --quality-only
+      - name: Publish report
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./data/warehouse/reports

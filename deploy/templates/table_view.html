@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ table_name }} — SIOP Reports{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>{{ table_name }}</h1>
+  <p>{{ "{:,}".format(total_rows) }} total rows &middot; {{ columns|length }} columns</p>
+</div>
+
+<div class="btn-group">
+  <a href="/tables" class="btn btn-outline btn-sm">&larr; All Tables</a>
+  <a href="/table/{{ table_name }}?limit=100" class="btn btn-outline btn-sm">Show 100</a>
+  <a href="/table/{{ table_name }}?limit=500" class="btn btn-outline btn-sm">Show 500</a>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        {% for col in columns %}
+        <th>{{ col }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td style="color:#64748b;font-size:0.6875rem">{{ loop.index + offset }}</td>
+        {% for col in columns %}
+        <td class="{% if col.endswith('Qty') or col.endswith('USD') or col.endswith('Forecast') %}num{% endif %}">
+          {% if row[col] is none %}
+            <span class="null">NULL</span>
+          {% elif col.endswith('Forecast') or col.endswith('USD') %}
+            {{ "%.2f"|format(row[col]) }}
+          {% elif col in ('Accuracy_Resultant_Revenue_Forecast','Accuracy_Lag0_Revenue_Forecast','Accuracy_Lag1_Revenue_Forecast') and row[col] is not none %}
+            {{ "%.1f"|format(row[col]*100) }}%
+          {% else %}
+            {{ row[col] }}
+          {% endif %}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if total_rows > limit %}
+<div style="text-align:center;color:#64748b;font-size:0.8125rem">
+  Showing {{ rows|length }} of {{ "{:,}".format(total_rows) }} rows
+  {% if offset > 0 %}
+    &middot; <a href="/table/{{ table_name }}?limit={{ limit }}&offset={{ offset - limit if offset - limit >= 0 else 0 }}">Previous</a>
+  {% endif %}
+  {% if offset + limit < total_rows %}
+    &middot; <a href="/table/{{ table_name }}?limit={{ limit }}&offset={{ offset + limit }}">Next</a>
+  {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

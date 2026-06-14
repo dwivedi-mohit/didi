@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Forecast KPIs — SIOP Reports{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Forecast Accuracy KPIs</h1>
+  <p>Resultant, Lag0, and Lag1 forecast accuracy by period</p>
+</div>
+
+<div class="btn-group">
+  <a href="/api/kpis/forecast-accuracy" class="btn btn-outline btn-sm">Raw JSON</a>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Period</th>
+        <th>Country</th>
+        <th>Forecast Count</th>
+        <th>Resultant Accuracy</th>
+        <th>Lag0 Accuracy</th>
+        <th>Trend</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in kpis %}
+      <tr>
+        <td>{{ row.Period }}</td>
+        <td><span class="badge badge-blue">{{ row.Country }}</span></td>
+        <td class="num">{{ row.forecast_count }}</td>
+        <td class="num">
+          {% if row.Resultant_Accuracy is not none %}
+            <span style="color:{% if row.Resultant_Accuracy > 0.8 %}#6ee7b7{% elif row.Resultant_Accuracy > 0.5 %}#fbbf24{% else %}#fca5a5{% endif %}">
+              {{ "%.1f"|format(row.Resultant_Accuracy * 100) }}%
+            </span>
+          {% else %}<span class="null">N/A</span>{% endif %}
+        </td>
+        <td class="num">
+          {% if row.Lag0_Accuracy is not none %}
+            <span style="color:{% if row.Lag0_Accuracy > 0.8 %}#6ee7b7{% elif row.Lag0_Accuracy > 0.5 %}#fbbf24{% else %}#fca5a5{% endif %}">
+              {{ "%.1f"|format(row.Lag0_Accuracy * 100) }}%
+            </span>
+          {% else %}<span class="null">N/A</span>{% endif %}
+        </td>
+        <td>
+          {% if row.Resultant_Accuracy is not none and row.Lag0_Accuracy is not none %}
+            {% if row.Resultant_Accuracy > row.Lag0_Accuracy %}
+              <span style="color:#6ee7b7">Improving</span>
+            {% elif row.Resultant_Accuracy < row.Lag0_Accuracy %}
+              <span style="color:#fca5a5">Declining</span>
+            {% else %}
+              <span style="color:#94a3b8">Stable</span>
+            {% endif %}
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

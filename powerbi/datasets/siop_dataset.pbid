@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "connections": [
+    {
+      "name": "SIOP Warehouse",
+      "type": "sqlite",
+      "connectionString": "data source=data/warehouse/siop_warehouse.db",
+      "tables": ["FactForecast", "FactActuals", "DimCountry", "DimPeriod", "DimItem", "DimAsOfPeriod"]
+    }
+  ]
+}

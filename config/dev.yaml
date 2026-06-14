@@ -1,0 +1,8 @@
+environment: dev
+database:
+  path: data/warehouse/siop_warehouse.db
+  echo: true
+quality:
+  fail_fast: true
+monitoring:
+  log_level: DEBUG

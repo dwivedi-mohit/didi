@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Environment
+.env
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data
+data/raw/*
+!data/raw/.gitkeep
+data/staging/*
+!data/staging/.gitkeep
+data/warehouse/*.db
+data/warehouse/exports/*
+!data/warehouse/.gitkeep
+data/snapshots/*
+
+# Logs
+logs/
+*.log
+
+# Notebooks checkpoint
+.ipynb_checkpoints/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Reports
+data/warehouse/reports/
+
+# Models
+models/
+
+# DVC
+.dvc/cache/
+
+# Power BI
+*.pbix
+*.pbit
