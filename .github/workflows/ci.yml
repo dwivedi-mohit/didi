@@ -35,7 +35,7 @@ jobs:
       - name: Test
         run: make test
       - name: Upload coverage
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-${{ matrix.python-version }}
           path: htmlcov/
@@ -49,7 +49,7 @@ jobs:
         run: docker build -t siop-pipeline .
       - name: Save image
         run: docker save siop-pipeline -o siop-pipeline.tar
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: docker-image
           path: siop-pipeline.tar

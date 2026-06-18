@@ -18,7 +18,7 @@ jobs:
         run: |
           docker run --rm -v ${{ github.workspace }}/data:/app/data siop-pipeline --quality-only
       - name: Upload quality report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: quality-report
           path: data/warehouse/quality_report.html
